@@ -103,4 +103,4 @@ def main():
     with open(os.path.join(a.out, 'index.json'), 'w', encoding='utf-8') as f: json.dump(index, f, indent=1)
     print('AIRAC %s: %d files, %d airfields' % (cyc, len(index['files']), sum(x['count'] for x in index['files'])))
 
-if _name_ == '_main_': main()
+if __name__ == '__main__': main()
