@@ -12,13 +12,22 @@ jobs:
         run: |
           mkdir -p src
           for f in airports airport-frequencies runways; do
-            curl -fsSL "https://davidmegginson.github.io/ourairports-data/$f.csv" -o "src/$f.csv"
+            curl -fsSL "https://davidmegginson.github.io/ourairports-data/$f.csv" -o "src/$f.csv" || { echo "::error::Download failed for $f"; exit 1; }
           done
       - name: Build
         run: |
-          SCRIPT=$(find . -name build_dataset.py | head -1)
-          echo "Using $SCRIPT"
-          python3 "$SCRIPT" --src src --overlay overlay --out docs/data
+          SCRIPT=$(find . -name build_dataset.py -not -path './.git/*' | head -1)
+          if [ -z "$SCRIPT" ]; then
+            echo "::error::build_dataset.py not found. Files seen: $(find . -path ./.git -prune -o -type f -print | head -40 | tr '\n' ' ')"
+            exit 1
+          fi
+          python3 "$SCRIPT" --src src --overlay overlay --out docs/data > build.log 2>&1
+          rc=$?
+          cat build.log
+          if [ $rc -ne 0 ]; then
+            echo "::error::Script $SCRIPT failed (code $rc): $(tail -6 build.log | tr '\n' ' ')"
+            exit $rc
+          fi
       - name: Commit if changed
         run: |
           git config user.name "airfield-refresh"; git config user.email "actions@users.noreply.github.com"
