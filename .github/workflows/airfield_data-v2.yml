@@ -1,4 +1,4 @@
-name: Refresh airfield data
+name: Airfield data v2
 on:
   schedule: [{ cron: '17 5 * * 4' }]
   workflow_dispatch: {}
@@ -21,6 +21,7 @@ jobs:
             echo "::error::build_dataset.py not found. Files seen: $(find . -path ./.git -prune -o -type f -print | head -40 | tr '\n' ' ')"
             exit 1
           fi
+          rm -rf docs/data
           python3 "$SCRIPT" --src src --overlay overlay --out docs/data > build.log 2>&1
           rc=$?
           cat build.log
@@ -31,5 +32,5 @@ jobs:
       - name: Commit if changed
         run: |
           git config user.name "airfield-refresh"; git config user.email "actions@users.noreply.github.com"
-          git add docs/data
+          git add -A docs/data
           git diff --cached --quiet || (git commit -m "Refresh airfield data" && git push)
