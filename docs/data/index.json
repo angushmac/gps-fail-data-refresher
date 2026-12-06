@@ -1,0 +1,199 @@
+{
+ "schema": "gps-fail-index/1",
+ "generated": "2026-12-06",
+ "airac_cycle": "2612",
+ "files": [
+  {
+   "country": "GB",
+   "file": "airfields-GB.json",
+   "count": 1050,
+   "verified": 0,
+   "bbox": [
+    49.91338,
+    -7.65118,
+    60.74672,
+    1.61833
+   ]
+  },
+  {
+   "country": "IE",
+   "file": "airfields-IE.json",
+   "count": 104,
+   "verified": 0,
+   "bbox": [
+    51.62589,
+    -10.0308,
+    55.16156,
+    -6.04528
+   ]
+  },
+  {
+   "country": "FR",
+   "file": "airfields-FR.json",
+   "count": 1189,
+   "verified": 0,
+   "bbox": [
+    41.50185,
+    -5.06358,
+    51.03956,
+    9.5425
+   ]
+  },
+  {
+   "country": "BE",
+   "file": "airfields-BE.json",
+   "count": 48,
+   "verified": 0,
+   "bbox": [
+    49.66198,
+    2.65278,
+    51.3948,
+    6.27639
+   ]
+  },
+  {
+   "country": "NL",
+   "file": "airfields-NL.json",
+   "count": 41,
+   "verified": 0,
+   "bbox": [
+    50.91109,
+    3.71222,
+    53.45361,
+    7.03305
+   ]
+  },
+  {
+   "country": "DE",
+   "file": "airfields-DE.json",
+   "count": 841,
+   "verified": 0,
+   "bbox": [
+    47.55479,
+    6.04242,
+    54.9132,
+    14.95028
+   ]
+  },
+  {
+   "country": "DK",
+   "file": "airfields-DK.json",
+   "count": 102,
+   "verified": 0,
+   "bbox": [
+    54.69945,
+    8.31133,
+    57.5035,
+    14.7596
+   ]
+  },
+  {
+   "country": "NO",
+   "file": "airfields-NO.json",
+   "count": 147,
+   "verified": 0,
+   "bbox": [
+    58.0995,
+    -8.65207,
+    78.9275,
+    31.0449
+   ]
+  },
+  {
+   "country": "SE",
+   "file": "airfields-SE.json",
+   "count": 210,
+   "verified": 0,
+   "bbox": [
+    55.3912,
+    11.31446,
+    67.86756,
+    23.07489
+   ]
+  },
+  {
+   "country": "ES",
+   "file": "airfields-ES.json",
+   "count": 365,
+   "verified": 0,
+   "bbox": [
+    27.7825,
+    -17.8871,
+    43.5636,
+    4.25174
+   ]
+  },
+  {
+   "country": "PT",
+   "file": "airfields-PT.json",
+   "count": 129,
+   "verified": 0,
+   "bbox": [
+    32.69781,
+    -31.1314,
+    41.97296,
+    -6.68348
+   ]
+  },
+  {
+   "country": "CH",
+   "file": "airfields-CH.json",
+   "count": 68,
+   "verified": 0,
+   "bbox": [
+    45.9883,
+    6.10895,
+    47.6902,
+    9.88411
+   ]
+  },
+  {
+   "country": "LU",
+   "file": "airfields-LU.json",
+   "count": 3,
+   "verified": 0,
+   "bbox": [
+    49.62685,
+    5.91778,
+    49.9811,
+    6.21213
+   ]
+  },
+  {
+   "country": "IM",
+   "file": "airfields-IM.json",
+   "count": 4,
+   "verified": 0,
+   "bbox": [
+    54.08308,
+    -4.62387,
+    54.37111,
+    -4.42333
+   ]
+  },
+  {
+   "country": "JE",
+   "file": "airfields-JE.json",
+   "count": 1,
+   "verified": 0,
+   "bbox": [
+    49.2079,
+    -2.19551,
+    49.2079,
+    -2.19551
+   ]
+  },
+  {
+   "country": "GG",
+   "file": "airfields-GG.json",
+   "count": 2,
+   "verified": 0,
+   "bbox": [
+    49.435,
+    -2.60197,
+    49.7061,
+    -2.21472
+   ]
+  }
+ ]
+}
