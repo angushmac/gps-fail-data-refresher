@@ -1,0 +1,6 @@
+id,airport_ident,type,description,frequency_mhz
+1,EGLL,TWR,Tower,118.5
+2,EGLL,APP,Approach,119.725
+3,EGLL,ATIS,ATIS,128.075
+4,EGHA,A/G,Air/Ground,122.7
+5,EGHA,RADAR,Bournemouth Radar,119.475

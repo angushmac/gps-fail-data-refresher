@@ -1,0 +1,5 @@
+id,ident,type,name,latitude_deg,longitude_deg,elevation_ft,iso_country,gps_code
+1,EGLL,large_airport,London Heathrow,51.4706,-0.4619,83,GB,EGLL
+2,EGHA,small_airport,Compton Abbas,50.9689,-2.1594,811,GB,EGHA
+3,XXHP,heliport,Hospital Pad,51.5,-0.1,50,GB,XXHP
+4,EIDW,large_airport,Dublin,53.4213,-6.2701,242,IE,EIDW

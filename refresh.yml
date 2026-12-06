@@ -1,0 +1,23 @@
+name: Refresh airfield data
+on:
+  schedule: [{ cron: '17 5 * * 4' }]   # every Thursday; the data only changes when a new AIRAC cycle starts
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download OurAirports
+        run: |
+          mkdir -p src
+          for f in airports airport-frequencies runways; do
+            curl -fsSL "https://davidmegginson.github.io/ourairports-data/$f.csv" -o "src/$f.csv"
+          done
+      - name: Build
+        run: python3 tools/build_dataset.py --src src --overlay overlay --out docs/data
+      - name: Commit if changed
+        run: |
+          git config user.name "airfield-refresh"; git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || (git commit -m "Refresh airfield data" && git push)
