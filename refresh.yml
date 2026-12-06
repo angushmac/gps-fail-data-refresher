@@ -1,6 +1,6 @@
 name: Refresh airfield data
 on:
-  schedule: [{ cron: '17 5 * * 4' }]   # every Thursday; the data only changes when a new AIRAC cycle starts
+  schedule: [{ cron: '17 5 * * 4' }]
   workflow_dispatch: {}
 permissions: { contents: write }
 jobs:
@@ -15,7 +15,10 @@ jobs:
             curl -fsSL "https://davidmegginson.github.io/ourairports-data/$f.csv" -o "src/$f.csv"
           done
       - name: Build
-        run: python3 tools/build_dataset.py --src src --overlay overlay --out docs/data
+        run: |
+          SCRIPT=$(find . -name build_dataset.py | head -1)
+          echo "Using $SCRIPT"
+          python3 "$SCRIPT" --src src --overlay overlay --out docs/data
       - name: Commit if changed
         run: |
           git config user.name "airfield-refresh"; git config user.email "actions@users.noreply.github.com"
